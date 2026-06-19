@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務規格三檔對照｜基礎 · 建議 · 頂規</title>
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#23211c; --muted:#6b675e; --hint:#928d82;
+    --line:#e7e3da; --line2:#d8d3c8;
+    --clay:#b5623a; --clay-soft:#f3e6df; --clay-ink:#7a3d22;
+    --jade:#4a7c66; --jade-soft:#e3efe9; --jade-ink:#2f5343;
+    --gold:#a87a26; --gold-soft:#f6edd9; --gold-ink:#6f4f12;
+    --indigo:#3a5a8c; --indigo-soft:#e6edf6; --indigo-ink:#26405f;
+    --plum:#8a4f6d; --plum-soft:#f3e6ee; --plum-ink:#5d3148;
+    --radius:14px; --radius-sm:10px; --shadow:0 1px 2px rgba(40,35,25,.05);
+    --maxw:1060px;
+    --sans:'Helvetica Neue','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;
+    --serif:'Songti TC','Noto Serif TC','PMingLiU',serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px 80px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  a{color:var(--indigo-ink);}
+
+  header.hero{background:linear-gradient(180deg,#27231c 0%,#332d23 100%);color:#f3efe6;padding:46px 0 40px;}
+  header .wrap{padding-bottom:0;}
+  .eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#c8a98f;margin:0 0 12px;}
+  h1{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.25;margin:0 0 12px;}
+  .hero p{font-size:15.5px;color:#d8d2c5;max-width:720px;margin:0;}
+  .flag{display:inline-block;margin-top:14px;font-size:12.5px;background:rgba(255,255,255,.1);color:#f0d9c8;padding:5px 14px;border-radius:999px;}
+
+  .filters{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;}
+  .fbtn{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--muted);cursor:pointer;}
+  .fbtn:hover{border-color:var(--clay);color:var(--clay-ink);}
+  .fbtn.active{background:var(--clay);border-color:var(--clay);color:#fff;}
+
+  .item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line2);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:20px;}
+  .item.cat-brand{border-left-color:var(--clay);}
+  .item.cat-channel{border-left-color:var(--indigo);}
+  .item.cat-visual{border-left-color:var(--plum);}
+  .item.cat-ops{border-left-color:var(--jade);}
+  .it-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .it-name{font-size:19px;font-weight:600;margin:0;display:flex;align-items:center;gap:10px;}
+  .it-name .no{font-size:13px;font-weight:600;color:#fff;font-family:var(--sans);background:var(--hint);width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .cat-brand .it-name .no{background:var(--clay);}
+  .cat-channel .it-name .no{background:var(--indigo);}
+  .cat-visual .it-name .no{background:var(--plum);}
+  .cat-ops .it-name .no{background:var(--jade);}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;}
+  .pill{font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:500;white-space:nowrap;}
+  .p-once{background:var(--indigo-soft);color:var(--indigo-ink);}
+  .p-3m{background:var(--jade-soft);color:var(--jade-ink);}
+  .p-out{background:var(--gold-soft);color:var(--gold-ink);}
+  .p-labor{background:var(--plum-soft);color:var(--plum-ink);}
+  .eff{font-size:13.5px;color:var(--muted);margin:2px 0 16px;padding-left:36px;}
+  .eff b{color:var(--ink);font-weight:600;}
+
+  .tiers3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch;}
+  .tcard{position:relative;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;background:#fff;}
+  .tcard .strip{padding:9px 15px;display:flex;align-items:center;justify-content:space-between;}
+  .tcard .strip .lvl{font-size:13.5px;font-weight:600;}
+  .tcard .strip .lvldot{font-size:11px;letter-spacing:3px;opacity:.85;}
+  .tcard .body{padding:14px 15px;display:flex;flex-direction:column;flex:1;}
+  .tcard.basic{border-color:var(--line2);}
+  .tcard.basic .strip{background:#efece4;color:var(--muted);}
+  .tcard.rec{border:2px solid var(--clay);box-shadow:0 4px 14px rgba(181,98,58,.14);}
+  .tcard.rec .strip{background:var(--clay);color:#fff;}
+  .tcard.top{border-color:#e3cf9a;}
+  .tcard.top .strip{background:var(--gold-soft);color:var(--gold-ink);}
+  .tspec{font-size:13px;color:var(--ink);line-height:1.62;margin-bottom:12px;}
+  .trate-lab{font-size:10.5px;letter-spacing:.06em;color:var(--hint);margin-bottom:2px;}
+  .trate{font-family:var(--serif);font-size:17px;font-weight:500;margin-bottom:14px;line-height:1.3;}
+  .tcard.basic .trate{color:var(--muted);}
+  .tcard.rec .trate{color:var(--clay-ink);}
+  .tcard.top .trate{color:var(--gold-ink);}
+  .tfoot{margin-top:auto;font-size:12.3px;line-height:1.6;padding:11px 13px;border-radius:var(--radius-sm);}
+  .tfoot.fit{background:var(--jade-soft);color:var(--jade-ink);}
+  .tfoot.why{background:#fbf2dd;color:var(--gold-ink);}
+  .tfoot.pick{background:var(--clay-soft);color:var(--clay-ink);}
+  .tfoot .fl{font-weight:600;display:block;margin-bottom:3px;}
+
+  .special{margin-top:14px;background:var(--gold-soft);border:1px solid #ecdcb4;border-radius:var(--radius-sm);padding:11px 14px;font-size:12.8px;color:var(--gold-ink);line-height:1.65;}
+  .special b{font-weight:600;}
+  .calc{margin-top:14px;background:var(--plum-soft);border:1px solid #e7ccdc;border-radius:var(--radius-sm);padding:11px 14px;font-size:12.8px;color:var(--plum-ink);line-height:1.7;}
+  .calc b{font-weight:600;}
+
+  .note{font-size:12.5px;color:var(--hint);margin-top:24px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px;}
+  .note a{color:var(--indigo-ink);}
+  @media(max-width:820px){.tiers3{grid-template-columns:1fr;}h1{font-size:24px;}}
+</style>
+</head>
+<body>
+<p class="sr-only">每項服務的基礎方案、建議規格與頂規三檔對照，含市場行情、基礎方案適用的客戶類型，以及頂規客戶為何需要該服務。</p>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">服務定價 · 三檔規格</p>
+    <h1>基礎方案 · 建議規格 · 頂規 對照</h1>
+    <p>每個項目都拆成三檔：基礎方案（誰適合）、建議規格（推薦起點）、頂規（這類客戶為何需要）。幫你和客戶快速對齊預期，再往下排總包價。</p>
+    <span class="flag">內部參考 · 非對外報價單 · 總包價待規格確認後再處理</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <button class="fbtn active" data-f="all">全部</button>
+    <button class="fbtn" data-f="brand">品牌基礎</button>
+    <button class="fbtn" data-f="channel">通路與曝光</button>
+    <button class="fbtn" data-f="visual">視覺素材</button>
+    <button class="fbtn" data-f="ops">專案營運(3個月)</button>
+  </div>
+  <div id="list"></div>
+
+  <p class="note">
+    市場行情為 2025–2026 台灣公開資料概估區間，會因規模、複雜度、資歷與檔期變動，僅供定價參考。客服工讀以 2026 基本工資（時薪 NT$196）估算，未含管理與利潤。<br>
+    參考來源：
+    <a href="https://www.pro360.com.tw/price/logo_design" target="_blank">Logo設計</a>、
+    <a href="https://www.pro360.com.tw/price/commercial_photography" target="_blank">商業攝影</a>、
+    <a href="https://www.digitaltriumphs.tw/seo-monthly-cost-guide/" target="_blank">在地SEO</a>、
+    <a href="https://twmec.com/%E9%9B%BB%E5%95%86%E4%BB%A3%E6%93%8D%E8%B2%BB%E7%94%A8-2/" target="_blank">電商代操</a>、
+    <a href="https://www.pro360.com.tw/price/social_marketing" target="_blank">社群代操</a>、
+    <a href="https://yuyu-creative.tw/short-video-pricing" target="_blank">短影音</a>、
+    <a href="https://www.managertoday.com.tw/articles/view/70456" target="_blank">2026 基本工資</a>。
+  </p>
+</div>
+
+<script>
+const data = [
+  { cat:"brand", no:"01", name:"品牌命名與 Slogan 提案", pills:[["一次性","p-once"]],
+    eff:"建立<b>品牌記憶點與定位</b>，是後續 LOGO、攝影、文案所有素材的源頭。",
+    basic:{spec:"3–5 組命名＋1 個 Slogan 方向，簡單溝通、1 次收斂。", rate:"NT$ 5,000–12,000",
+           fit:"已有方向、預算有限、剛起步的個人品牌或小店——先求有個好記、能用的名字。"},
+    rec:{spec:"多組命名＋數組 Slogan 提案＋定位說明＋商標初步查核＋1–2 次修改。", rate:"NT$ 12,000–25,000"},
+    top:{spec:"品牌定位釐清＋競品分析＋完整商標查核＋命名理由書＋多輪提案。", rate:"NT$ 25,000–40,000+",
+         why:"要品牌化、募資、加盟或跨境的企業——名字是長期資產，必須能註冊商標、經得起市場與法律檢驗。"} },
+
+  { cat:"brand", no:"02", name:"LOGO 設計", pills:[["一次性","p-once"],["外包設計師","p-out"]],
+    eff:"<b>視覺識別核心</b>，建立專業與信任，影響所有通路的第一印象。",
+    basic:{spec:"1–2 款初稿、1–3 次修改、定稿色稿＋原始檔。", rate:"NT$ 5,000–12,000",
+           fit:"攤位、小店、個人品牌——先有一個能用、像樣的識別就好。"},
+    rec:{spec:"3 款初稿、黑白稿、標準字、基本色彩系統。", rate:"NT$ 12,000–25,000"},
+    top:{spec:"多款提案＋完整 VI 應用手冊（名片／包裝／招牌／社群規範）。", rate:"NT$ 25,000–60,000+",
+         why:"多通路、要授權或加盟、品牌一致性要求高的企業——除了 LOGO，更需要一整套可複製的視覺規範。"} },
+
+  { cat:"brand", no:"03", name:"進出貨／上下架 SOP 設計", pills:[["一次性","p-once"],["人力密集","p-labor"]],
+    eff:"<b>降低營運錯誤、流程可複製、交接順暢</b>，是規模化的基礎。",
+    basic:{spec:"單一平台，把現有進出貨／上下架流程文字化成一份可用 SOP。", rate:"NT$ 15,000–25,000",
+           fit:"單通路、品項少、想先把流程記錄下來避免出錯的店家。"},
+    rec:{spec:"多平台流程＋表單範本＋操作教學。", rate:"NT$ 25,000–40,000"},
+    top:{spec:"跨多平台整合，含庫存、對帳、退換貨流程＋表單系統化＋人員教育訓練。", rate:"NT$ 40,000–50,000+",
+         why:"多通路、品項多、有員工要交接、想展店或規模化的業主——SOP 直接決定老闆能不能放手、團隊能不能複製。"} },
+
+  { cat:"channel", no:"04", name:"地圖商家優化服務（3 個月）", pills:[["3個月專案","p-3m"]],
+    eff:"提升<b>在地搜尋與地圖曝光</b>，帶來附近與高意圖的客戶，累積評分與信任。",
+    basic:{spec:"商家檔案設定＋分類／關鍵字＋照片上架。", rate:"NT$ 6,000–10,000／月",
+           fit:"單店、預算有限——只要先確保在 Google 地圖被找到、資訊正確就好。"},
+    rec:{spec:"＋定期貼文＋評論回覆管理＋每月成效報告。", rate:"NT$ 10,000–20,000／月"},
+    top:{spec:"結合品牌定位策略＋競品分析＋多關鍵字佈局＋貼文＋評論經營＋成效優化。", rate:"NT$ 20,000–40,000／月",
+         why:"在地競爭激烈（餐飲／服務／門市林立）、主要靠在地客流、要衝贏對手排名的店家——優化深度決定能不能擠進地圖前三。"} },
+
+  { cat:"channel", no:"05", name:"電商平台申請＋設定＋上架＋交付", pills:[["一次性建置","p-once"]],
+    eff:"<b>自有銷售通路上線、可獨立運作</b>，業主後續能自行維護。",
+    basic:{spec:"單一平台開通＋設定＋基本筆數上架＋操作交付。", rate:"NT$ 30,000–45,000",
+           fit:"先求有、單通路、商品數少、想盡快開賣的起步業主。"},
+    rec:{spec:"單一平台上架 100 件＋金物流串接＋完整教學交付。", rate:"NT$ 45,000–65,000"},
+    top:{spec:"多平台同步＋網站版型客製＋金物流＋會員機制＋教學＋後續維運銜接。", rate:"NT$ 65,000–80,000+",
+         why:"要多通路同步、商品數多、想自有官網＋多市集並行的業主——一次把骨架建到位，避免日後打掉重練。"} },
+
+  { cat:"visual", no:"06", name:"商品攝影（簡配 ↔ 滿配）", pills:[["素材","p-once"]],
+    eff:"<b>商品與品牌的視覺門面</b>，直接影響質感與轉換率。",
+    basic:{spec:"〔簡配〕白底／去背基本圖、少量角度，確保每件有清楚一致的圖。", rate:"白底 NT$ 300–1,000／張",
+           fit:"商品數多、預算有限——只需要電商列表有合格、整齊圖片的店家。"},
+    rec:{spec:"重點商品拍情境、其餘走白底，質感與成本兼顧。", rate:"依比例組合"},
+    top:{spec:"〔滿配〕情境＋官網形象大圖＋造型設計＋多角度，可作官網封面／背景。", rate:"情境 NT$ 500–2,000／張，每件約 NT$ 1,500–3,000+",
+         why:"走精品定位、客單高、要做官網與品牌形象、靠視覺說服的品牌——形象大圖是門面，省這裡等於省掉第一印象。"},
+    special:"你原本的「簡配＝基礎、滿配＝頂規」，這裡合併呈現。本次預計拍 <b>10–20 件（含官網形象大圖）</b>；另出機費約 NT$1,000–2,000。" },
+
+  { cat:"visual", no:"07", name:"影片拍攝 12 支（3 個月）", pills:[["3個月專案","p-3m"],["外包 999 團隊","p-out"]],
+    eff:"<b>動態內容，觸及與說服力最強</b>，適合短影音流量與品牌敘事。",
+    basic:{spec:"代剪：客戶提供素材，剪接＋上字幕＋背景音樂。", rate:"NT$ 1,000–2,000／支",
+           fit:"已有拍攝素材、只需要剪成短影音的客戶。"},
+    rec:{spec:"進階剪輯：特效字卡、轉場、調色。", rate:"NT$ 2,000–7,000／支"},
+    top:{spec:"全案企劃＋拍攝＋後製（腳本／分鏡／演員／場景）。", rate:"短影音全案約 NT$ 43,000–100,000／月",
+         why:"沒有自有素材、要高質感品牌影片或想做爆款企劃的客戶——企劃與拍攝才是真正貴、也最值錢的部分。"} },
+
+  { cat:"ops", no:"08", name:"客服小編（每日 4 小時 × 3 個月）", pills:[["3個月專案","p-3m"],["人力","p-labor"]],
+    eff:"<b>即時回覆提升成交與滿意度</b>，並維持商品上架更新，避免詢問流失。",
+    basic:{spec:"工讀生，正常上班日每天 4 小時，回覆社群／電商詢問＋商品上下架。", rate:"工讀成本約 NT$ 49,000–52,000／3 個月",
+           fit:"詢問量中等、預算敏感——只需要基本即時回覆與維護的業主。"},
+    rec:{spec:"4hr 工讀＋管理與品質把關（對外報價時加管理與利潤）。", rate:"成本 ＋ 建議加成"},
+    top:{spec:"每日 8hr 或專人，含主動經營：私訊轉單、回購提醒、簡易 CRM。", rate:"約 NT$ 100,000+／3 個月",
+         why:"詢問量大、客單高、成交高度仰賴即時又主動互動的品牌——客服等於業務，慢一步就流失訂單。"},
+    calc:"試算（2026 時薪 NT$196）：4 小時 × 約 21 工作日 × 3 個月 ≈ <b>252 小時</b> → 約 <b>NT$49,392</b>；以 22 日／月計約 <b>NT$51,744</b>。另估列勞健保／勞退（約 +12–13%），加計後約 <b>NT$55,000–58,000</b>。對外報價建議再加管理與利潤。" },
+
+  { cat:"ops", no:"09", name:"社群小編（靜態內容）60 組／3 個月", pills:[["3個月專案","p-3m"]],
+    eff:"<b>持續曝光、養粉與品牌內容資產累積</b>，維持社群活躍度。",
+    basic:{spec:"純靜態圖文、模板化排版，約 20 組／月（共 60 組）。", rate:"NT$ 18,000–30,000／3 個月",
+           fit:"只需維持版面活躍、有內容可發、預算有限的業主。"},
+    rec:{spec:"圖文＋主題企劃＋少量短影音穿插。", rate:"NT$ 30,000–45,000／3 個月"},
+    top:{spec:"策略企劃＋精緻設計＋短影音＋互動經營＋成效優化。", rate:"NT$ 45,000+／3 個月",
+         why:"把社群當主力獲客渠道、要養出聲量與實際轉換的客戶——內容要有策略與互動，不只是『有發就好』。"} },
+];
+
+const list = document.getElementById('list');
+function tierCard(kind, t){
+  const meta = {basic:["基礎方案","●○○"],rec:["建議規格 ★","●●○"],top:["頂規","●●●"]}[kind];
+  let foot = "";
+  if(kind==="basic") foot = `<div class="tfoot fit"><span class="fl">適合這樣的客戶</span>${t.fit}</div>`;
+  else if(kind==="top") foot = `<div class="tfoot why"><span class="fl">這類客戶為何需要</span>${t.why}</div>`;
+  else foot = `<div class="tfoot pick"><span class="fl">★ 推薦起點</span>多數客戶從這裡談起最平衡。</div>`;
+  return `<div class="tcard ${kind}">
+      <div class="strip"><span class="lvl">${meta[0]}</span><span class="lvldot">${meta[1]}</span></div>
+      <div class="body">
+        <div class="tspec">${t.spec}</div>
+        <div class="trate-lab">市場行情</div>
+        <div class="trate">${t.rate}</div>
+        ${foot}
+      </div>
+    </div>`;
+}
+function render(f){
+  list.innerHTML="";
+  data.filter(d=>f==="all"||d.cat===f).forEach(d=>{
+    const el=document.createElement('div'); el.className="item cat-"+d.cat;
+    const pills=d.pills.map(p=>`<span class="pill ${p[1]}">${p[0]}</span>`).join("");
+    const special=d.special?`<div class="special">${d.special}</div>`:"";
+    const calc=d.calc?`<div class="calc"><b>客服工讀成本試算</b>　${d.calc}</div>`:"";
+    el.innerHTML=`
+      <div class="it-head"><h3 class="it-name"><span class="no">${d.no}</span>${d.name}</h3><div class="pills">${pills}</div></div>
+      <p class="eff">${d.eff}</p>
+      <div class="tiers3">${tierCard("basic",d.basic)}${tierCard("rec",d.rec)}${tierCard("top",d.top)}</div>
+      ${special}${calc}`;
+    list.appendChild(el);
+  });
+}
+render("all");
+document.getElementById('filters').addEventListener('click',e=>{
+  if(!e.target.classList.contains('fbtn'))return;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active'); render(e.target.dataset.f);
+});
+</script>
+</body>
+</html>
